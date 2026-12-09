@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyNest | Student Planner</title>
+<style>
+:root{--blue:#4263eb;--navy:#20345b;--bg:#f5f7fc;--muted:#78869f;--line:#e7ecf4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--navy)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}.primary{background:var(--blue);color:white}.hidden{display:none!important}
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}.hero{background:linear-gradient(140deg,#20345b,#4263eb);color:white;padding:8%;display:flex;flex-direction:column;justify-content:space-between}.logo{font-size:24px;font-weight:900}.logo span,.side-logo span{color:#aeeed5}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:0 0 16px}.hero p{line-height:1.7;color:#e2e9ff;max-width:440px}.authside{display:grid;place-items:center;padding:25px}.authcard{width:min(400px,100%)}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--blue);font-weight:bold}.authcard h2{font-size:30px;margin:8px 0}.sub,.muted{color:var(--muted)}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:bold}.field input,.field select,.addform input,.addform select{padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fbfcff}.wide{width:100%;margin-top:8px}.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}.link{background:none;color:var(--blue);padding:0}.note{font-size:11px;color:#929db0;line-height:1.5;margin-top:20px}
+.app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{background:white;border-right:1px solid var(--line);padding:24px 17px;display:flex;flex-direction:column}.side-logo{font-size:22px;font-weight:900;padding:5px 10px 30px}.side-logo span{color:var(--blue)}.nav{padding:12px;border-radius:10px;color:#687895;font-weight:bold;margin:3px 0}.nav.active{background:#edf1ff;color:var(--blue)}.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.avatar{display:inline-grid;place-items:center;background:#e6edff;color:var(--blue);width:35px;height:35px;border-radius:10px;font-weight:bold;margin-right:8px}.logout{background:#fff0ef;color:#bd4e4e;width:100%;margin-top:12px}
+main{padding:28px clamp(16px,4vw,48px);max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.top h1{margin:5px 0;font-size:28px}.date{background:white;border:1px solid var(--line);padding:10px;border-radius:10px;color:var(--muted);font-size:12px}.welcome{background:linear-gradient(110deg,#eaf0ff,#f0f5ff 60%,#e3f8ef);border-radius:17px;padding:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.welcome h2{margin:0 0 7px}.welcome p{margin:0;color:var(--muted)}.welcome span{font-size:40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted);font-weight:bold}.stat strong{display:block;font-size:30px;margin-top:9px}.columns{display:grid;grid-template-columns:1.5fr .8fr;gap:16px}.panel h3{margin:0 0 15px}.addform{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;margin-bottom:15px}.addform input,.addform select{min-width:0;font-size:12px}.task{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}.taskinfo{flex:1;min-width:0}.tasktitle{font-weight:bold;font-size:13px;overflow-wrap:anywhere}.taskmeta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;font-weight:bold;padding:5px 8px;border-radius:20px;background:#edf1ff;color:#4561d1}.tag.High{background:#fff0ed;color:#bd554b}.tag.Low{background:#e9f8ef;color:#34815c}.actions{display:flex;gap:5px}.small{padding:7px 9px;font-size:10px;background:#eef2fa;color:#50617d}.delete{background:#fff0ef;color:#bd4e4e}.check{accent-color:var(--blue)}.empty{text-align:center;color:#9aa5b6;padding:25px;font-size:13px}.progress{height:8px;background:#edf0f6;border-radius:20px;margin:14px 0 8px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#54bd91}.tip{background:#effaf5;border:1px solid #dff2e8;border-radius:13px;padding:16px;margin-top:14px}.tip p{font-size:12px;color:#71877d;line-height:1.6;margin-bottom:0}.modalbg{position:fixed;inset:0;background:#15213b80;display:grid;place-items:center;padding:18px}.modal{background:white;width:min(400px,100%);padding:22px;border-radius:16px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.secondary{background:#eef1f7;color:#566680}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:12px 15px;flex-direction:row;align-items:center;justify-content:space-between}.side-logo{padding:0}.sidebar nav{display:none}.bottom{margin:0;padding:0;border:0}.bottom .who{display:none}.logout{width:auto;margin:0}.columns{grid-template-columns:1fr}}
+@media(max-width:600px){.auth{grid-template-columns:1fr}.hero{min-height:230px;padding:24px}.hero h1{font-size:36px}.hero p{font-size:14px}.authside{padding:25px 18px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.addform{grid-template-columns:1fr 1fr}.addform input:first-child,.addform button{grid-column:span 2}.task{flex-wrap:wrap}.actions{width:100%;justify-content:flex-end}.top h1{font-size:23px}}
+</style>
+</head>
+<body>
+<section id="auth" class="auth">
+ <div class="hero"><div class="logo">Study<span>Nest.</span></div><div><h1>Make room for your best ideas.</h1><p>A calmer way to organize assignments, keep track of deadlines, and make progress one task at a time.</p></div><small>PLAN A LITTLE. ACHIEVE A LOT.</small></div>
+ <div class="authside"><div class="authcard">
+  <div id="loginBox"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to StudyNest</h2><p class="sub">Pick up where you left off.</p><form onsubmit="login(event)"><div class="field"><label>Email address</label><input id="loginEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="loginPass" type="password" required placeholder="Enter password"></div><button class="primary wide">Log in</button></form><div class="switch">New here? <button class="link" onclick="showSignup()">Create an account</button></div></div>
+  <div id="signupBox" class="hidden"><div class="eyebrow">GET STARTED</div><h2>Create your account</h2><p class="sub">Your study space starts here.</p><form onsubmit="signup(event)"><div class="field"><label>Full name</label><input id="signupName" required maxlength="50"></div><div class="field"><label>Email address</label><input id="signupEmail" type="email" required></div><div class="field"><label>Password</label><input id="signupPass" type="password" minlength="6" required></div><button class="primary wide">Sign up</button></form><div class="switch">Already registered? <button class="link" onclick="showLogin()">Log in</button></div></div>
+  <p class="note">Your account and tasks are saved securely online with Supabase.</p>
+ </div></div>
+</section>
+<section id="app" class="app hidden">
+ <aside class="sidebar"><div class="side-logo">Study<span>Nest.</span></div><nav><div class="nav active">▦ &nbsp; Overview</div><div class="nav">✓ &nbsp; My tasks</div><div class="nav">◷ &nbsp; Progress</div></nav><div class="bottom"><div class="who"><span class="avatar" id="avatar">S</span><b id="sideName">Student</b></div><button class="logout" onclick="logout()">↪ Log out</button></div></aside>
+ <main><header class="top"><div><div class="eyebrow">STUDENT WORKSPACE</div><h1>My study overview</h1></div><div class="date" id="date"></div></header>
+ <section class="welcome"><div><h2 id="welcome">Hello, Student! 👋</h2><p>Small steps every day add up to big results.</p></div><span>📚</span></section>
+ <section class="stats"><div class="stat"><small>Total tasks</small><strong id="total">0</strong></div><div class="stat"><small>Completed</small><strong id="completed">0</strong></div><div class="stat"><small>To do</small><strong id="todo">0</strong></div></section>
+ <section class="columns"><div class="panel"><h3>My tasks</h3><form class="addform" onsubmit="addTask(event)"><input id="newTitle" placeholder="What do you need to do?" maxlength="90" required><select id="newSubject"><option>General</option><option>Mathematics</option><option>Science</option><option>English</option><option>Research</option><option>ICT</option><option>Other</option></select><select id="newPriority"><option>Medium</option><option>High</option><option>Low</option></select><button class="primary">+ Add task</button></form><div id="tasks"><div class="empty">No tasks yet. Add your first task above!</div></div></div>
+ <div><div class="panel"><h3>Your progress</h3><div class="progress"><span id="bar"></span></div><div class="muted" id="percent">0% completed</div></div><div class="tip"><b>💡 Study tip of the day</b><p>Break a big assignment into smaller steps. Finishing one small task can make the next one feel easier.</p></div><div class="panel" style="margin-top:14px"><h3>Keep going!</h3><p class="muted">Add school tasks, check off finished work, and update your list whenever your plans change.</p></div></div></section>
+ </main>
+</section>
+<div id="modal" class="modalbg hidden"><div class="modal"><h3>Update task</h3><div class="field"><label>Task name</label><input id="editTitle" maxlength="90"></div><div class="field"><label>Subject</label><select id="editSubject"><option>General</option><option>Mathematics</option><option>Science</option><option>English</option><option>Research</option><option>ICT</option><option>Other</option></select></div><div class="field"><label>Priority</label><select id="editPriority"><option>Low</option><option>Medium</option><option>High</option></select></div><div class="modalactions"><button class="secondary" onclick="closeEdit()">Cancel</button><button class="primary" onclick="saveEdit()">Save changes</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ====== STEP: PASTE YOUR SUPABASE DETAILS HERE ======
+const SUPABASE_URL="PASTE_YOUR_PROJECT_URL";
+const SUPABASE_KEY="PASTE_YOUR_ANON_PUBLIC_KEY";
+// ====================================================
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let me=null,list=[],editing=null;
+function showSignup(){loginBox.classList.add('hidden');signupBox.classList.remove('hidden')}
+function showLogin(){signupBox.classList.add('hidden');loginBox.classList.remove('hidden')}
+function configOk(){if(SUPABASE_URL.startsWith('PASTE')||SUPABASE_KEY.startsWith('PASTE')){alert('Paste your Supabase URL and anon key at the top of the script first.');return false}return true}
+async function signup(e){e.preventDefault();if(!configOk())return;
+ let name=signupName.value.trim(),email=signupEmail.value.trim().toLowerCase(),password=signupPass.value;
+ const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+ if(error){alert(error.message);return}
+ e.target.reset();
+ if(data.session){openApp()}else{loginEmail.value=email;alert('Account created! Check your email to confirm it, then log in.');showLogin()}}
+async function login(e){e.preventDefault();if(!configOk())return;
+ const {error}=await sb.auth.signInWithPassword({email:loginEmail.value.trim().toLowerCase(),password:loginPass.value});
+ if(error){alert(error.message);return}
+ openApp()}
+async function logout(){await sb.auth.signOut();me=null;list=[];app.classList.add('hidden');auth.classList.remove('hidden');showLogin()}
+async function openApp(){
+ const {data}=await sb.auth.getSession();const s=data.session;
+ if(!s){auth.classList.remove('hidden');app.classList.add('hidden');return}
+ const name=(s.user.user_metadata&&s.user.user_metadata.full_name)||s.user.email;
+ me={id:s.user.id,email:s.user.email,name};
+ auth.classList.add('hidden');app.classList.remove('hidden');
+ welcome.textContent='Hello, '+name.split(' ')[0]+'! 👋';sideName.textContent=name;avatar.textContent=name[0].toUpperCase();
+ date.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ await loadTasks()}
+async function loadTasks(){
+ const {data,error}=await sb.from('tasks').select('*').order('created_at',{ascending:false});
+ if(error){alert('Could not load tasks: '+error.message);return}
+ list=data||[];render()}
+async function addTask(e){e.preventDefault();
+ const {error}=await sb.from('tasks').insert({title:newTitle.value.trim(),subject:newSubject.value,priority:newPriority.value});
+ if(error){alert('Could not add task: '+error.message);return}
+ e.target.reset();await loadTasks()}
+async function toggle(id){
+ const t=list.find(x=>x.id===id);if(!t)return;
+ const {error}=await sb.from('tasks').update({done:!t.done}).eq('id',id);
+ if(error){alert(error.message);return}
+ await loadTasks()}
+function openEdit(id){let t=list.find(x=>x.id===id);if(!t)return;editing=id;editTitle.value=t.title;editSubject.value=t.subject;editPriority.value=t.priority;modal.classList.remove('hidden')}
+function closeEdit(){modal.classList.add('hidden');editing=null}
+async function saveEdit(){let title=editTitle.value.trim();if(!title){alert('Enter a task name.');return}
+ const {error}=await sb.from('tasks').update({title,subject:editSubject.value,priority:editPriority.value}).eq('id',editing);
+ if(error){alert(error.message);return}
+ closeEdit();await loadTasks()}
+async function removeTask(id){if(!confirm('Delete this task?'))return;
+ const {error}=await sb.from('tasks').delete().eq('id',id);
+ if(error){alert(error.message);return}
+ await loadTasks()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let a=list,done=a.filter(t=>t.done).length,total=a.length,p=total?Math.round(done/total*100):0;
+ document.getElementById('total').textContent=total;document.getElementById('completed').textContent=done;document.getElementById('todo').textContent=total-done;document.getElementById('bar').style.width=p+'%';document.getElementById('percent').textContent=p+'% completed';
+ let root=document.getElementById('tasks');if(!a.length){root.innerHTML='<div class="empty">No tasks yet. Add your first task above!</div>';return}
+ root.innerHTML=a.map(t=>`<div class="task"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggle('${t.id}')"><div class="taskinfo"><div class="tasktitle" style="${t.done?'text-decoration:line-through;color:#9aa5b6':''}">${esc(t.title)}</div><div class="taskmeta">${esc(t.subject)} · ${t.done?'Completed':'In progress'}</div></div><span class="tag ${esc(t.priority)}">${esc(t.priority)}</span><div class="actions"><button class="small" onclick="openEdit('${t.id}')">Update</button><button class="small delete" onclick="removeTask('${t.id}')">Delete</button></div></div>`).join('')}
+window.addEventListener('DOMContentLoaded',()=>{if(!SUPABASE_URL.startsWith('PASTE'))openApp()});
+</script>
+</body>
+</html>
