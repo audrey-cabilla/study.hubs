@@ -1,12 +1,8 @@
-{
-  "name": "study-hubs",
-  "main": "src/index.ts",
-  "compatibility_date": "2025-11-01",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "study_hubs_db",
-      "database_id": "99ee5364-467c-4fea-97a3-be42f7ead1ea"
-    }
-  ]
-}
+name = "study-hubs"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "study_hubs_db"
+database_id = "99ee5364-467c-4fea-97a3-be42f7ead1ea"
