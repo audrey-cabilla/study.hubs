@@ -1,17 +1,12 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "study-hubs",
   "main": "src/index.ts",
-  "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat"],
-
+  "compatibility_date": "2025-11-01",
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "study_hubs_db",
-      "database_id": "99ee5364-467c-4fea-97a3-be42f7ead1ea",
-      "migrations_dir": "migrations",
-      "remote": true
+      "database_id": "99ee5364-467c-4fea-97a3-be42f7ead1ea"
     }
   ]
 }
