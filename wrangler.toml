@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "d1_databases": [
+    {
+      "binding": "STUDY_HUBS_DB",
+      "database_name": "study_hubs_db",
+      "database_id": "99ee5364-467c-4fea-97a3-be42f7ead1ea"
+    },
+    {
+      "binding": "STORE_CAMPUS_DB",
+      "database_name": "store-campus",
+      "database_id": "bcc529bb-a0d9-47dd-ae2e-652fde1bb5a2"
+    },
+    {
+      "binding": "STORE_CAMPUZ_DB",
+      "database_name": "store-campuz",
+      "database_id": "56ebf552-24b1-47c7-abb0-54d3ef80674c"
+    }
+  ]
+}
